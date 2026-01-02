@@ -1,0 +1,97 @@
+NOP
+LDM 0
+DCL
+JMS clearRAM
+JUN mainLOOP
+
+mainLOOP:
+	LDM F
+	WRR
+	LDM 7
+	JMS RAMout0
+	JMS DELAY
+
+	LDM 0
+	WRR
+	LDM E
+	JMS RAMout1
+	JMS DELAY
+
+	LDM 0
+	WRR
+	LDM B
+	JMS RAMout0
+	JMS DELAY
+
+	LDM 0
+	WRR
+	LDM D
+	JMS RAMout1
+	JMS DELAY
+
+	LDM 0
+	WRR
+	LDM D
+	JMS RAMout0
+	JMS DELAY
+
+	LDM 0
+	WRR
+	LDM B
+	JMS RAMout1
+	JMS DELAY
+
+	LDM 0
+	WRR
+	LDM E
+	JMS RAMout0
+	JMS DELAY
+
+	LDM 0
+	WRR
+	LDM 7
+	JMS RAMout1
+	JMS DELAY
+
+	JMS clearRAM
+
+	JUN mainLOOP	
+
+DELAY:
+	FIM 5, 80
+	FIM 6, 00
+loopD:
+	NOP
+	NOP
+	NOP
+	ISZ C, loopD
+	ISZ B, loopD
+	ISZ A, loopD
+	BBL0
+
+clearRAM:
+	FIM 0, 00
+	LDM F
+	SRC 0
+	WMP
+	FIM 0,80
+	SRC 0
+	WMP
+	BBL 0
+
+	NOP
+
+RAMout0:
+	FIM 0, 00
+	SRC 0
+	WMP
+	BBL 0
+
+RAMout1:
+	FIM 0, 80
+	SRC 0
+	WMP
+	BBL 0
+
+NOP
+NOP
